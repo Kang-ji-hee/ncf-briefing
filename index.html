@@ -599,6 +599,12 @@ button.flag:hover{background:rgba(215,255,62,.16)}
 <script>
 const PHOTO = {kang:"", oh:"", jang:"", son:"", choi:"", lee:""};
 const PEOPLE = [
+  {id:"yun", name:"윤상민", since:"/ CL3", part:"", role:"", photo:"",
+    tasks:[
+      ["KPI","","PCC KPI 실적 관리"],
+      ["월","본사 손익","본사 실행점검회의 자료 작성 보고"],
+      ["상시","본사 예산 관리","예산 편성 통제"]
+    ]},
   {id:"kang", name:"강지희", since:"20.04 / CL1 7년차", part:"NCF 데이터 관리 총괄, NCF 전략 백업", role:"NCF M&R, NIKE Data Refresh, Vibe Coding", photo:PHOTO.kang,
     tasks:[
       ["월","분석","법인 실적 vs 추정치 대차분석 지원"],
@@ -953,7 +959,7 @@ function taskRows(tasks){
 function renderPeople(){
   document.getElementById("people-root").innerHTML = PEOPLE.filter(p => p.id!=="lee").map(p => `
     <article class="pcard">
-      <div class="who"><div><div class="name-line"><h3>${p.name}</h3>${p.since ? `<span class="tenure">${p.since}</span>` : ""}</div><div class="role">${p.part}<br>${p.role}</div></div></div>
+      <div class="who"><div><div class="name-line"><h3>${p.name}</h3>${p.since ? `<span class="tenure">${p.since}</span>` : ""}</div>${(p.part || p.role) ? `<div class="role">${p.part}<br>${p.role}</div>` : ""}</div></div>
       ${taskRows(p.tasks)}
     </article>`).join("");
 }
