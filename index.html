@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>원가전략팀 · NCF</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+:root{
+  --ink:#000; --paper:#fff; --volt:#d7ff3e; --gray:#86868b;
+  --line:rgba(255,255,255,.14); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--ink);color:var(--paper)}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;
+  letter-spacing:-.02em;-webkit-font-smoothing:antialiased;
+}
+button,input{font-family:inherit;color:inherit}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+.blob.a{width:48vw;height:48vw;left:-12vw;top:-18vw;background:radial-gradient(circle,#3b2fd6,transparent 68%);animation:f1 22s var(--ease) infinite}
+.blob.b{width:40vw;height:40vw;right:-12vw;bottom:-16vw;background:radial-gradient(circle,#d7ff3e33,transparent 66%);animation:f2 26s var(--ease) infinite}
+@keyframes f1{50%{transform:translate3d(6vw,5vh,0) scale(1.12)}}
+@keyframes f2{50%{transform:translate3d(-6vw,-5vh,0) scale(.92)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+.wrap{position:relative;z-index:2;max-width:none;width:100%;margin:0 auto;padding:16px 16px 20px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.brand small{display:block;letter-spacing:.28em;font-size:12px;font-weight:800;color:var(--volt)}
+.brand h1{font-size:clamp(28px,2.4vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.brand p{margin-top:6px;color:var(--gray);font-size:14px;max-width:46ch;line-height:1.45}
+nav{display:flex;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px}
+nav button{border:0;background:transparent;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;color:var(--gray);white-space:nowrap}
+nav button.on{background:var(--volt);color:#000}
+
+.chapter{padding:12px 4px 28px}
+.chapter h2{font-size:32px;letter-spacing:-.04em;margin:0}
+.next-wrap{padding:0 4px 32px}
+.next-wrap h2{font-size:32px;letter-spacing:-.04em;margin:0 0 22px}
+.next-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.next-card{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:rgba(255,255,255,.03)}
+.next-card h3{font-size:26px;letter-spacing:-.03em;margin:0 0 12px;line-height:1.35}
+.next-card p,.next-card li{font-size:22px;line-height:1.55;font-weight:600}
+.next-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.next-card li{padding:0;margin:0;border:0}
+.next-card li::before{content:"- "}
+.next-card.wide{grid-column:1 / -1}
+@media(max-width:800px){.next-grid{grid-template-columns:1fr}}
+.view{display:none;animation:rise .6s var(--ease);padding-top:48px}
+.view.on{display:block}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:700;
+  transition:border-color .3s,transform .3s,background .3s;
+}
+.chip img,.chip i{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 15%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#000;background:var(--volt)}
+.chip.on{border-color:var(--volt);background:rgba(215,255,62,.12);color:var(--volt)}
+.chip.dim{opacity:.38}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--gray);font-size:12px;margin:-4px 0 10px}
+.legend b{color:var(--paper);font-weight:700}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sw.y{background:#d7ff3e}.sw.g{background:#7dffa6}.sw.p{background:#ffb4c8}
+
+.track{margin-bottom:12px}
+.track h2{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--volt);margin-bottom:12px}
+.band{margin-bottom:16px}
+.band-kicker{font-size:17px;letter-spacing:-.03em;font-weight:800;color:var(--volt);margin:0 0 8px 4px}
+.flow .step.wide{flex:1.7 1 0}
+.sides{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sidebox{min-width:0}
+.sidebox + .sidebox{border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
+.sidebox h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;letter-spacing:-.02em;color:var(--volt);font-weight:800;margin:0 0 6px}
+.sidebox h3 small{font-size:13px;letter-spacing:.12em;font-weight:800}
+.flow{
+  display:flex;align-items:stretch;gap:0;overflow:visible;
+  border:1px solid var(--line);border-radius:22px;
+  background:
+    linear-gradient(90deg, rgba(215,255,62,.07), transparent 28%),
+    rgba(255,255,255,.02);
+  padding:8px;
+}
+.flow .step{flex:1 1 0;padding:4px;min-width:0}
+.flow .node{min-width:0;display:flex;flex-direction:column;height:100%}
+.flow .ntitle{
+  position:sticky;top:0;z-index:1;background:#0c0c0c;
+  margin:-12px -12px 8px;padding:12px 12px 8px;
+  border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;
+}
+.flow .ntitle small{display:block;min-height:1.2em}
+.flow .ntitle strong{font-size:16px}
+.flow .jobline{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.band.est .flow .step,
+.band.est .flow .step.wide,
+.band.est .flow .step:has(.keep),
+.band.est .flow .step:has(.flag){flex:1 1 0;min-width:0;width:0}
+.band.est .flow .jobline{flex-wrap:wrap}
+.band.est .flow .involves span.keep{white-space:normal}
+.flag{border:1px solid rgba(215,255,62,.5);color:var(--volt);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;font-style:normal;line-height:1.2}
+button.flag{appearance:none;background:transparent;cursor:pointer;font-family:inherit;color:var(--volt)}
+button.flag:hover{background:rgba(215,255,62,.16)}
+.pdfmask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:28px}
+.pdfmask[hidden]{display:none}
+.pdfbox{width:min(1100px,100%);height:min(860px,100%);display:flex;flex-direction:column;background:#111;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pdfhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pdfhead b{font-size:15px}
+.pdfhead button{border:1px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:800}
+.pdfpages{flex:1;overflow:auto;background:#1a1a1a;padding:16px}
+.pdfpages canvas{display:block;width:min(100%,920px);height:auto;margin:0 auto 12px;background:#fff}
+.pdfwait{color:#ddd;text-align:center;padding:48px 16px}
+.flow .involves{margin-top:4px}
+.flow .involves li{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:start;font-size:15px;line-height:1.45}
+.flow .involves b{grid-column:1;margin:0}
+.flow .involves span{grid-column:2}
+.flow .involves span.keep{white-space:nowrap}
+.flow .step:has(.keep){flex:2.6 1 auto;min-width:max-content}
+.involves b{display:block;margin:0 0 2px}
+.involves span{display:block;padding:1px 0}
+@media(max-width:1100px){
+  .flow{overflow-x:auto}
+  .flow .step{flex:0 0 220px}
+  .flow .step:has(.keep){flex:0 0 max-content;min-width:max-content}
+}
+.flow .step.off{opacity:.28}
+.flow .step header{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.flow .step header b{font-size:15px;color:#b7f7c8}
+.flow .node{height:100%}
+.flow .bucket{padding:12px}
+.flow .person{padding:8px 0}
+.join{
+  flex:0 0 28px;display:flex;align-items:center;justify-content:center;position:relative;
+}
+.join::before{
+  content:"";position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--volt), transparent);
+  background-size:200% 100%;animation:flowline 1.5s linear infinite;
+}
+.join span{position:relative;z-index:1;color:var(--volt);font-weight:800;font-size:16px;background:#070707;padding:0 1px}
+@keyframes flowline{to{background-position:-200% 0}}
+.phases{display:grid;grid-template-columns:1.05fr 1.15fr .8fr;gap:14px}
+.phase{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.025);min-height:100%}
+.phase header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase header b{font-size:15px}
+.phase header span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.phase.agg header b{color:#b7f7c8}
+.phase.ana header b{color:var(--volt)}
+.phase.rep header b{color:#ffb4c8}
+.nodes{display:flex;flex-direction:column;gap:10px}
+
+.node{
+  text-align:left;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;
+  background:rgba(0,0,0,.35);cursor:pointer;position:relative;
+  transition:transform .35s var(--ease),border-color .35s,opacity .35s,background .35s;
+}
+.node:hover{transform:translateY(-3px);border-color:rgba(215,255,62,.45)}
+.node.hot{background:rgba(215,255,62,.08);border-color:rgba(215,255,62,.4)}
+.node.sel{border-color:var(--volt);box-shadow:0 0 0 1px var(--volt)}
+.node.off{opacity:.28}
+.node small{display:block;font-size:13px;letter-spacing:.14em;font-weight:800;color:var(--volt);margin-bottom:4px}
+.node strong{display:block;font-size:17px;line-height:1.3}
+.flow .jobline strong{display:inline}
+.node em{display:block;margin-top:3px;font-style:normal;color:var(--gray);font-size:12px}
+.std{margin-top:8px;font-size:12px;color:rgba(255,255,255,.78)}
+.faces{display:flex;gap:4px;margin-top:8px}
+.faces img,.faces i{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 15%;border:1px solid rgba(0,0,0,.4)}
+.faces i{display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:#000;background:var(--volt)}
+.ext{margin-top:8px;font-size:12px;color:#bdbdc2;line-height:1.4}
+.involves{list-style:none;margin-top:8px}
+.involves li{font-size:15px;line-height:1.45;color:#d5d5d8;padding-top:4px}
+.involves b{color:var(--volt);font-weight:800;margin-right:4px}
+.aggbox{border:1px solid var(--line);border-radius:18px;padding:16px 16px 8px;background:rgba(255,255,255,.025);margin-bottom:18px}
+.aggbox>header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.aggbox>header b{font-size:16px;color:#b7f7c8}
+.split{display:grid;grid-template-columns:1fr;gap:10px}
+.bucket{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(0,0,0,.28)}
+.bucket.off{opacity:.28}
+.bucket h3{font-size:15px;margin-bottom:10px}
+.person{padding:10px 0;border-top:1px solid var(--line)}
+.person:first-of-type{border-top:0;padding-top:0}
+.person.off{opacity:.3}
+.person .nm{color:var(--volt);font-weight:800;font-size:14px;margin-bottom:4px}
+.person li{list-style:none;font-size:14px;line-height:1.45;color:#e4e4e7;padding:3px 0 3px 12px;position:relative}
+.person li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--volt)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+
+.chain{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.chain .node{min-width:210px;flex:1}
+.arrow{align-self:center;color:var(--volt);font-weight:800;flex:0 0 auto}
+
+.side{
+  position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);z-index:30;
+  background:#0c0c0c;border-left:1px solid var(--line);padding:28px 24px 40px;
+  transform:translateX(104%);transition:transform .45s var(--ease);overflow:auto;
+}
+.side.open{transform:none}
+.side .x{position:absolute;top:16px;right:16px;border:1px solid var(--line);background:transparent;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.side .when{color:var(--volt);font-weight:800;letter-spacing:.16em;font-size:12px}
+.side h3{font-size:28px;letter-spacing:-.04em;margin:8px 0 4px}
+.side .en{color:var(--gray);margin-bottom:18px}
+.side h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin:18px 0 8px}
+.side li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.side li b{display:block;margin-bottom:3px}
+.side li span{display:block;padding:1px 0}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;opacity:0;pointer-events:none;transition:opacity .3s}
+.mask.on{opacity:1;pointer-events:auto}
+
+.qnote{border:1px dashed rgba(215,255,62,.4);border-radius:16px;padding:14px 16px;color:var(--gray);margin-bottom:16px;font-size:14px;line-height:1.5}
+.qnote b{color:var(--volt)}
+.irreg{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 4px 28px}
+.irreg article{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:rgba(255,255,255,.03);align-self:start}
+.irreg article:nth-child(1),
+.irreg article:nth-child(2){align-self:stretch}
+.irreg h2{font-size:26px;letter-spacing:-.04em;margin:0 0 16px;color:var(--volt)}
+.irreg ul{list-style:none;display:flex;flex-direction:column}
+.irreg li{font-size:18px;line-height:1.5;font-weight:650;padding:16px 0;border-top:1px solid var(--line)}
+.irreg li:first-child{border-top:0;padding-top:0}
+.irreg .jobline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.irreg .job{font-size:18px;font-weight:800;margin-bottom:8px}
+.irreg .jobline .job{margin-bottom:0}
+.irreg .assign{display:flex;flex-direction:column;gap:6px}
+.irreg .assign p{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:start;font-size:16px;font-weight:600;line-height:1.45}
+.irreg .assign b{grid-column:1;grid-row:1;color:var(--volt);font-weight:800}
+.irreg .assign span{grid-column:2}
+@media(max-width:800px){.irreg{grid-template-columns:1fr}}
+@media(max-width:760px){.phases,.qflow{grid-template-columns:1fr !important}}
+
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(255,255,255,.03);height:100%}
+.pcard.headrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.pcard .who{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.pcard .who img,.pcard .who i{width:64px;height:64px;border-radius:16px;object-fit:cover;object-position:center 15%}
+.pcard .who i{display:grid;place-items:center;background:var(--volt);color:#000;font-style:normal;font-weight:800;font-size:22px}
+.pcard .name-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pcard h3{font-size:24px;letter-spacing:-.03em}
+.pcard .tenure{font-size:16px;font-weight:700;color:#d5d5da;white-space:nowrap}
+.pcard .role{color:var(--gray);font-size:15px;line-height:1.4;margin-top:2px}
+.task{display:grid;grid-template-columns:minmax(84px,28%) 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.task b{color:var(--volt);font-size:15px;letter-spacing:-.02em;line-height:1.45}
+.task-line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;line-height:1.45}
+.task-line + .task-line{margin-top:4px}
+.task .cycle{grid-column:2;color:var(--gray);font-size:14px;font-weight:700;white-space:nowrap}
+.jump{margin-top:12px;border:0;background:transparent;color:var(--volt);font-weight:800;cursor:pointer;padding:0;font-size:13px}
+.foot{margin-top:10px;color:var(--gray);font-size:12px;line-height:1.5}
+.intro{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,4vw,64px);align-items:stretch;width:min(1600px,calc(100% - 32px));margin:0 auto 12px}
+.intro-org,.intro-brief{min-width:0;display:flex;flex-direction:column;min-height:100%}
+.intro-brief{justify-content:space-between;gap:32px}
+.col-title{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0 0 20px;line-height:1.2}
+.dir{list-style:none;display:flex;flex-direction:column;gap:18px}
+.dir li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:baseline;font-size:19px;line-height:1.5;font-weight:650}
+.dir b{color:var(--volt);font-size:16px;font-weight:800}
+.cadence{list-style:none;display:flex;flex-direction:column;gap:20px}
+.cadence li{display:grid;grid-template-columns:104px 1fr;column-gap:18px;row-gap:7px;align-items:baseline}
+.cadence b{grid-column:1;grid-row:1 / span 3;color:var(--volt);font-size:16px;font-weight:800}
+.cadence span{grid-column:2;font-size:18px;line-height:1.45;font-weight:650}
+.partners{display:flex;flex-wrap:wrap;gap:10px}
+.partners span{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700}
+#org{overflow:visible}
+.org{display:flex;flex-direction:column;align-items:center;flex:1;padding:4px 0 0;width:100%;min-width:0}
+.org-lead{display:flex;flex-direction:column;align-items:center;gap:10px}
+.org .ph{display:grid;place-items:center;width:100%;max-width:100px;aspect-ratio:5/6;border-radius:18px;background:#161616;color:var(--volt);font-style:normal;font-weight:800;font-size:28px}
+.org-lead .ph{width:clamp(92px,7vw,112px);max-width:none;font-size:32px}
+.org-head .ph,.org-arm .org-row .ph{width:80px;max-width:80px;font-size:26px}
+.org img{width:100%;max-width:100px;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center 12%;border-radius:18px;background:#161616}
+.org-lead img{width:clamp(92px,7vw,112px)}
+.org-lead b,.org-card b{font-size:18px}
+.org-role{font-size:15px;font-weight:800;color:var(--volt);letter-spacing:.02em}
+.org-stem{width:1px;flex:1;min-height:28px;height:auto;background:rgba(255,255,255,.4);margin-top:12px}
+.org-split{position:relative;display:flex;width:100%}
+.org-split::before{content:"";position:absolute;top:0;left:31%;right:19%;height:1px;background:rgba(255,255,255,.4)}
+.org-arm{flex:1;min-width:0;display:flex;justify-content:center;position:relative;padding-top:28px}
+.org-split .org-arm:first-child{flex:1.35}
+.org-split .org-arm:last-child{flex:0.85}
+.org-arm::before{content:"";position:absolute;top:0;left:50%;width:1px;height:28px;background:rgba(255,255,255,.4)}
+.org-group{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.org-tag{border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;color:#fff}
+.org-tag.da{background:#2f6bff}
+.org-tag.pl{background:#178a45}
+.org-row{display:flex;gap:10px;justify-content:center;width:100%}
+.org-card{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:92px;min-width:0}
+.org-head .org-card{max-width:220px;min-width:200px}
+.org-card span{align-self:stretch;width:100%;font-size:13px;font-weight:800;text-align:center;line-height:1.35;min-height:2.7em;word-break:keep-all}
+.org-arm .org-row .org-card{max-width:none}
+.org-card.da span{color:#9db7ff}
+.org-card.pl span{color:#8ddeaf}
+.org-head{display:flex;flex-direction:column;align-items:center}
+.org-head img,.org-arm .org-row .org-card img{width:80px;max-width:80px}
+.org-stem.down{min-height:16px;margin-top:0}
+.org-stem.sub{min-height:32px;margin-top:0}
+.org-sub{position:relative;width:100%;padding-top:16px}
+.org-sub::before{content:"";position:absolute;top:0;left:calc(100% / 6);right:calc(100% / 6);height:1px;background:rgba(255,255,255,.4)}
+.org-sub .org-card{position:relative;flex:1;width:auto;max-width:none}
+.org-sub .org-card::before{content:"";position:absolute;top:-16px;left:50%;width:1px;height:16px;background:rgba(255,255,255,.4)}
+@media(max-width:1100px){.intro{grid-template-columns:1fr;gap:28px;width:100%;margin-top:0}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob a"></div><div class="blob b"></div></div>
+<div class="grain"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <small>원가전략팀 · NCF</small>
+    </div>
+    <nav>
+      <button data-view="org" class="on">소개</button>
+      <button data-view="people">담당자</button>
+      <button data-view="month">정기업무</button>
+      <button data-view="quarter">비정기업무</button>
+      <button data-view="next">앞으로</button>
+    </nav>
+  </header>
+
+  <section class="view" id="month">
+    <div id="month-root"></div>
+  </section>
+
+  <section class="view" id="quarter">
+    <div class="irreg">
+      <article>
+        <h2>Quarterly</h2>
+        <ul>
+          <li>
+            <div class="jobline"><span class="job">NIKE Data Refresh</span><button class="flag" type="button" onclick="openRefreshPdf(event)">사장님 보고</button></div>
+            <div class="assign">
+              <p><b>강지희</b><span>데이터 검증, 제출, 사후대응</span></p>
+              <p><b>CL1</b><span>제출 템플릿 작성</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="job">NIKE QFR 손익/생산성 분석</span>
+            <div class="assign">
+              <p><b>이상철</b><span>QFR 손익 작성 및 분석, 기획팀 협의</span></p>
+              <p><b>강지희</b><span>QFR 손익 작성 백업</span></p>
+              <p><b>오하윤</b><span>PPH 생산성 분석 (FOB, 인원, 외주 분석)</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="jobline"><span class="job">NIKE FX Split</span><button class="flag" type="button" onclick="openFxPdf(event)">회장님 보고</button></div>
+            <div class="assign">
+              <p>
+                <b>이상철</b>
+                <span>9개월 후 두 시즌의 법인별·통화별 생산 비중 예측치 산출 및 Nike 제출(연 2회)</span>
+                <span>확정 Split의 시즌 견적 및 최종 출고가 반영 관리</span>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article>
+        <h2>Yearly</h2>
+        <ul>
+          <li>
+            <span class="job">NIKE OH Forecasting</span>
+            <div class="assign">
+              <p><b>이상철</b><span>전체 수치 확정 및 시뮬레이션</span></p>
+              <p><b>CL1</b><span>법인 계획치 접수 및 데이터 베이스화, 시뮬레이션 백업</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="job">차년도 T2 경영계획 수립</span>
+            <div class="assign">
+              <p>
+                <b>최승연</b>
+                <span>수립 일정·예산편성기준·작성 가이드(인건비·재료비·경비) 배포</span>
+                <span>현업 회신 취합·검토</span>
+                <span>1·2차 보고 및 예산 시스템 등록</span>
+              </p>
+            </div>
+          </li>
+          <li>차년도 현지인 추가충당금 및 한국인 이익배당금 충당금 검토/협의</li>
+          <li>LRCP 매출 전략 수립 및 내부 중장기 매출 시뮬레이션</li>
+        </ul>
+      </article>
+      <article>
+        <h2>상시업무</h2>
+        <ul>
+          <li>
+            <span class="job">데이터베이스(View) 관리</span>
+            <div class="assign">
+              <p>
+                <b>CL1</b>
+                <span>현재 약 30개 View 관리</span>
+                <span>(주요 View : 노무비 및 인원 정보 C6, 생산실적/계획 Production, 파견자 노무비 및 인원 정보 Expat 등)</span>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="job">NCF Dashboard 운영 및 고도화</span>
+            <div class="assign">
+              <p>
+                <b>오하윤</b>
+                <span>NCF 실적·계획 데이터를 통합 조회할 수 있는 사내 Dashboard 운영(Python 기반)</span>
+                <span>월 마감 데이터 반영 및 데이터 정합성 검증</span>
+                <span>유지보수 및 사용자 요구사항 기반 신규 기능 개발</span>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="job">업무 자동화 프로그램 개발 및 운영</span>
+            <div class="assign">
+              <p>
+                <b>장민수</b>
+                <span>NCF 데이터 집계 및 반복 업무 자동화 프로그램 개발(Python 기반)</span>
+                <span>실적·계획 데이터 수집, Utility 산출 및 내부 분석 양식 연계 자동화</span>
+                <span>AI 활용을 통한 자동화 기능 개선 및 데이터 분석 지원</span>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="job">NCF 마감 프로세스 자동화</span>
+            <div class="assign">
+              <p>
+                <b>손영진</b>
+                <span>NCF 실적·계획 마감 및 데이터 검증 자동화 프로그램 개발(Python 기반)</span>
+                <span>시스템 조회, 데이터 취합 및 업로드 업무 자동화</span>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="job">본사 예산 관리</span>
+            <div class="assign">
+              <p>
+                <b>최승연</b>
+                <span>예산 편성·통제</span>
+                <span>PCC 경비 예산조정 신청 관리 (PCC 26년 1~11월 316건, 월평균 29건)</span>
+                <span>절감해제·증액 검토</span>
+                <span>경영계획, 수정계획 예산 ERP 등록</span>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="job">손익·비용 관리 시스템 개발</span>
+            <div class="assign">
+              <p>
+                <b>최승연</b>
+                <span>엑셀 수작업을 TCMS 화면으로 전환</span>
+                <span>26년 차이율 공지(Power BI)·인건비·재료비 실적/추정·경영계획 화면 개발 완료</span>
+                <span>매뉴얼 작성·교육</span>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article>
+        <h2>수명업무 (26.01 ~ )</h2>
+        <ul>
+          <li>CY27 NCF Evolution 임팩트 산출 및 의사결정 지원</li>
+          <li>NCF 전사 표준프로세스 세팅 및 운용 (현지인 및 주재원 NCF 교육 포함)</li>
+          <li>TT 연차충당금 NCF 제외 검토 및 의사결정 지원 (26년 3월부 Exception 처리)</li>
+          <li>VN 족당 인건비 경쟁력 확보 중장기 계획 시뮬레이션 (CY27~CY33 시뮬레이션)</li>
+          <li>CY22~CY27 TKG OH GAP STATUS (OH Volume Impact 검토)</li>
+          <li>인도네시아 서부 자바주 산업별 최저임금 결정문 영향 검토 (26년 4분기 소급적용에 따른 노무비 임팩트 검토)</li>
+          <li>TT&amp;VN 근무시간 차이 영향 검토</li>
+          <li>전략회의 발표자료 작성 (NCF LOH 내용 요약)</li>
+          <li>NCF 인원정보 Position 전사 통일 작업 (TT NCF Position 변경 협의 완료. 27년 1월부 적용)</li>
+          <li>TT GHCM 시산표 시스템 및 기획, 인사 간 업무 프로세스 구축/검증/지원</li>
+          <li>VN 신규공, 휴직자 (e.g. 군입대, 출산) NCF D코드 매핑처리 변경</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="view on" id="org">
+    <div class="intro">
+      <div class="intro-org">
+        <h2 class="col-title">조직도</h2>
+        <div class="org">
+          <div class="org-lead">
+            <i class="ph" title="이상철">이</i>
+            <b>이상철</b>
+            <div class="org-role">NCF Lead</div>
+          </div>
+          <div class="org-stem"></div>
+          <div class="org-split">
+            <div class="org-arm">
+              <div class="org-group">
+                <div class="org-tag da">데이터 &amp; Analytics</div>
+                <div class="org-head">
+                  <div class="org-card da"><i class="ph" title="강지희">강</i><b>강지희</b><span>NCF 데이터 관리 총괄 &amp;<br>NCF 전략 업무 백업</span></div>
+                </div>
+                <div class="org-stem down"></div>
+                <div class="org-sub">
+                  <div class="org-row">
+                    <div class="org-card da"><i class="ph" title="오하윤">오</i><b>오하윤</b><span>대시보드 &amp; 생산성 &amp; 기타경비</span></div>
+                    <div class="org-card da"><i class="ph" title="장민수">장</i><b>장민수</b><span>자동화 &amp; 인건비 &amp; 시스템</span></div>
+                    <div class="org-card da"><i class="ph" title="손영진">손</i><b>손영진</b><span>자동화 &amp; Utility &amp; DB</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="org-arm">
+              <div class="org-group">
+                <div class="org-tag pl">본사 손익</div>
+                <div class="org-head">
+                  <div class="org-card pl"><i class="ph" title="윤상민">윤</i><b>윤상민</b><span>본사손익 &amp; 임원KPI</span></div>
+                </div>
+                <div class="org-stem sub"></div>
+                <div class="org-row">
+                  <div class="org-card pl"><i class="ph" title="최승연">최</i><b>최승연</b><span>본사손익 &amp; T2 예산 &amp; T2 SOH</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-brief">
+        <div class="brief-block">
+          <h2 class="col-title">팀 업무 방향성</h2>
+          <ul class="dir">
+            <li><b>대외</b><span>Nike 단가 협상을 통한 수익성 극대화</span></li>
+            <li><b>내부</b><span>M&amp;R 기반 경영 인사이트 제공 및 손익 개선 지원</span></li>
+          </ul>
+        </div>
+        <div class="brief-block">
+          <h2 class="col-title">팀 주요 업무</h2>
+          <ul class="cadence">
+            <li>
+              <b>Monthly</b>
+              <span>NCF 실적 데이터 관리</span>
+              <span>LOH CBD 데이터 관리</span>
+              <span>NCF 실행계획 데이터 관리</span>
+            </li>
+            <li>
+              <b>Quarterly</b>
+              <span>NIKE Data Refresh</span>
+              <span>NIKE QFR 손익/생산성 분석</span>
+              <span>NIKE FX Split</span>
+            </li>
+            <li>
+              <b>Yearly</b>
+              <span>NIKE OH Forecasting</span>
+              <span>차년도 현지인 추가충당금 및 한국인 이익배당금 충당금 검토/협의</span>
+              <span>LRCP 매출 전략 수립 및 내부 중장기 매출 시뮬레이션</span>
+            </li>
+          </ul>
+        </div>
+        <div class="brief-block">
+          <h2 class="col-title">주요 협업 부서</h2>
+          <div class="partners">
+            <span>본사/법인 인사팀</span>
+            <span>본사/법인 기획팀</span>
+            <span>영업팀</span>
+            <span>인사정보운영팀</span>
+            <span>법인 공무팀</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="people">
+    <div class="plist" id="people-root"></div>
+  </section>
+
+  <section class="view" id="next">
+    <div class="next-wrap">
+      <h2>앞으로 할 일</h2>
+      <div class="next-grid">
+        <article class="next-card">
+          <h3>NCF LOH 산출 로직 표준화 및 매뉴얼 구축</h3>
+          <p>NCF LOH 전 항목의 산출 로직을 체계적으로 문서화하여 담당자 및 기준 변경 시에도 일관된 방식으로 업무 수행 가능</p>
+        </article>
+        <article class="next-card">
+          <h3>NCF 변경 이력 관리 체계 정립</h3>
+          <p>NCF Rate, 산출 로직, 비용 조정 등 주요 변경 사항의 시점 및 배경 기록을 통해 분석·설명 근거 확보</p>
+        </article>
+        <article class="next-card">
+          <h3>T2 SOH 비용 분류 기준 재정립</h3>
+          <p>Other 재료비, 치공구비 등 분류 기준이 모호한 항목을 재검토하고 손익 영향 분석을 기반으로 개선안 수립</p>
+        </article>
+        <article class="next-card">
+          <h3>비신발 항목 분류 적정성 점검</h3>
+          <p>비신발 품목의 신발 분류 현황을 점검하고 재분류 방안 및 손익 영향 분석 수행</p>
+        </article>
+        <article class="next-card wide">
+          <h3>유관 부서 협업 기반 업무 효율화</h3>
+          <ul>
+            <li>법인 및 본사 인사 관련 부서와 협업하여 VN, TT 등 공통 적용 가능한 추정 시스템 로직 재설계 및 성능 개선</li>
+            <li>AI·Vibe Coding 과제 기획 및 데이터베이스·대시보드 구축을 통한 업무 자동화 지원</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="mask" id="mask"></div>
+<aside class="side" id="side"></aside>
+<div class="pdfmask" id="pdfmask" hidden onclick="if(event.target===this) closeFxPdf()">
+  <div class="pdfbox">
+    <div class="pdfhead"><b>SPSU28 트레이시 스플릿 보고</b><button type="button" onclick="closeFxPdf()">닫기</button></div>
+    <div class="pdfpages" id="pdfpages"></div>
+  </div>
+</div>
+
+<script>
+const PHOTO = {kang:"", oh:"", jang:"", son:"", choi:"", lee:""};
+const PEOPLE = [
+  {id:"kang", name:"강지희", since:"20.04 / CL1 7년차", part:"NCF 데이터 관리 총괄, NCF 전략 백업", role:"NCF M&R, NIKE Data Refresh, Vibe Coding", photo:PHOTO.kang,
+    tasks:[
+      ["월","분석","법인 실적 vs 추정치 대차분석 지원"],
+      ["월","분석","법인 추정치 추이분석 지원"],
+      ["월","보고","TKG, VN, TT NCF M&R 리더십 보고"],
+      ["분기","NIKE Data Refresh","데이터 검증, 제출, 사후대응, 사장님 보고"],
+      ["분기","NCF QFR 손익분석","QFR 손익 작성 백업"],
+      ["수명업무","","NCF 전략업무 데이터 백업"]
+    ]},
+  {id:"oh", name:"오하윤", since:"22.04 / CL1 5년차", part:"NCF Dashboard", role:"NCF 데이터 관리 및 분석 (생산성, 기타 경비), Vibe Coding", photo:PHOTO.oh,
+    tasks:[
+      ["월","기준정보","신규 회계세목 NCF 맵핑 관리"],
+      ["월","기준정보","법인 외주가공비 실적 취합 및 시스템 업로드"],
+      ["월","분석","OH Other 실적 vs 추정치 대차분석"],
+      ["월","분석","OH Other 추정치 추이분석"],
+      ["월","기준정보","법인별 생산계획 세부 데이터 취합 및 업로드"],
+      ["월","기준정보","법인별 적용 환율 데이터 취합 및 업로드"],
+      ["월","기준정보","법인별 외주 계획 세부 데이터 취합 및 업로드"],
+      ["월","집계","외주가공비 시스템 및 법인 세부 데이터 교차 검증"],
+      ["월","집계","NCF Dashboard 2.0 업데이트"],
+      ["분기","NCF QFR 생산성분석","PPH 생산성 분석 (FOB, 인원, 외주 분석)"],
+      ["상시","NCF Dashboard 운영 및 고도화","NCF 실적·계획 데이터 통합 조회 사내 Dashboard 운영 (Python 기반)"],
+      ["상시","NCF Dashboard 운영 및 고도화","데이터 정합성 검증"],
+      ["상시","NCF Dashboard 운영 및 고도화","유지보수 및 사용자 요구사항 기반 신규 기능 개발"]
+    ]},
+  {id:"jang", name:"장민수", since:"22.04 / CL1 5년차", part:"NCF 실행계획 시스템", role:"NCF 데이터 관리 및 분석 (GHCM/NCF 인건비), 자동화, Vibe Coding", photo:PHOTO.jang,
+    tasks:[
+      ["월","기준정보","GHCM 내 NCF 인원 정보 및 NCF 시스템 로직 관리"],
+      ["월","분석","인건비 실적 vs 추정치 대차분석"],
+      ["월","분석","인건비 추정치 추이분석"],
+      ["월","집계","법인 NCF 실행계획 시스템 운용 및 정합성 1차 검증"],
+      ["상시","업무 자동화 프로그램 개발 및 운영","NCF 데이터 집계 및 반복 업무 자동화 프로그램 개발(Python 기반)"],
+      ["상시","업무 자동화 프로그램 개발 및 운영","실적·계획 데이터 수집, Utility 산출 및 내부 분석 양식 연계 자동화"],
+      ["상시","업무 자동화 프로그램 개발 및 운영","AI 활용을 통한 자동화 기능 개선 및 데이터 분석 지원"]
+    ]},
+  {id:"son", name:"손영진", since:"22.08 / CL1 4년차", part:"NCF DB 관리", role:"NCF 데이터 관리 및 분석 (Utility), 자동화, Vibe Coding", photo:PHOTO.son,
+    tasks:[
+      ["월","기준정보","관계사 내부 거래 회계세목 NCF 맵핑 관리"],
+      ["월","기준정보","공장 라인/플랜트수 실적 데이터 시스템 업로드"],
+      ["월","집계","LOH 실적 데이터 집계 액셀템플릿 Input"],
+      ["월","집계","LOH 시스템 데이터 누락 및 에러 데이터 검증"],
+      ["월","분석","Utility 실적 vs 추정치 대차분석"],
+      ["월","분석","Utility 추정치 추이분석"],
+      ["월","분석","법인 예측정확도 공지 (목표 98.5%)"],
+      ["월","기준정보","계획 기간 설정 및 회계세목 NCF 맵핑"],
+      ["월","기준정보","Utility 사용량 입력"],
+      ["월","집계","실행계획 추정치 데이터 베이스 작업 및 교차 검증"],
+      ["상시","NCF 마감 프로세스 자동화","NCF 실적·계획 마감 및 데이터 검증 자동화 프로그램 개발(Python 기반)"],
+      ["상시","NCF 마감 프로세스 자동화","시스템 조회, 데이터 취합 및 업로드 업무 자동화"]
+    ]},
+  {id:"choi", name:"최승연", since:"24.06 / CL1 2년차", part:"본사 손익/예산 관리", role:"NCF 데이터 관리 및 분석 (T2 SOH), Vibe Coding", photo:PHOTO.choi,
+    tasks:[
+      ["월","기준정보","VT SOH 실적 (치공구·3P 샘플·Insole) 취합 및 시스템 업로드"],
+      ["월","기준정보","T2 신규 회계세목 NCF 맵핑 관리"],
+      ["월","집계","T2 SOH 실적 데이터 집계 및 액셀템플릿 Input"],
+      ["월","집계","매출·재료비·인건비·경비 실적 집계"],
+      ["월","분석","계획·속보 대비 차이 분석"],
+      ["월","분석","재무 vs 기획 손익 대차 확인"],
+      ["월","분석","본사 비용 차이율 월별 공지 (속보 vs 실적 ±3%, 실행 vs 속보 ±5%)"],
+      ["월","분석","본사 예측정확도 검토 (목표 98.5%)"],
+      ["월","집계","T2 NCF 실행계획 작성 및 취합"],
+      ["월","보고","T2 NCF M&R 리더십 보고"],
+      ["연","차년도 T2 경영계획 수립","수립 일정·예산편성기준·작성 가이드(인건비·재료비·경비) 배포"],
+      ["연","차년도 T2 경영계획 수립","현업 회신 취합·검토"],
+      ["연","차년도 T2 경영계획 수립","1·2차 보고 및 예산 시스템 등록"],
+      ["상시","본사 예산 관리","예산 편성·통제"],
+      ["상시","본사 예산 관리","PCC 경비 예산조정 신청 관리 (PCC 26년 1~11월 316건, 월평균 29건)"],
+      ["상시","본사 예산 관리","절감해제·증액 검토"],
+      ["상시","본사 예산 관리","경영계획, 수정계획 예산 ERP 등록"],
+      ["상시","손익·비용 관리 시스템 개발","엑셀 수작업을 TCMS 화면으로 전환"],
+      ["상시","손익·비용 관리 시스템 개발","26년 차이율 공지(Power BI)·인건비·재료비 실적/추정·경영계획 화면 개발 완료"],
+      ["상시","손익·비용 관리 시스템 개발","매뉴얼 작성·교육"]
+    ]},
+  {id:"lee", name:"이상철", part:"NCF Lead", role:"원가·본사 손익·NCF 총괄", photo:PHOTO.lee,
+    tasks:[
+      ["분기","NCF QFR 손익분석","QFR 손익 작성 및 분석, 기획팀 협의"],
+      ["분기","NIKE FX Split","9개월 후 두 시즌의 법인별·통화별 생산 비중 예측치 산출 및 Nike 제출(연 2회)"],
+      ["분기","NIKE FX Split","확정 Split의 시즌 견적 및 최종 출고가 반영 관리"],
+      ["연","NIKE OH Forecasting","전체 수치 확정 및 시뮬레이션"]
+    ]}
+];
+const byId = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+
+const AGG = {
+  groups:[
+    {id:"std", name:"기준정보관리", when:"WD+3~4", sides:[
+      {label:"NCF", people:[
+        {id:"oh", items:["신규 회계세목 NCF 맵핑 관리","법인 외주가공비 실적 취합 및 시스템 업로드"]},
+        {id:"son", items:["관계사 내부 거래 회계세목 NCF 맵핑 관리","공장 라인/플랜트수 실적 데이터 시스템 업로드"]},
+        {id:"jang", items:["GHCM 내 NCF 인원 정보 및 NCF 시스템 로직 관리"]},
+        {id:"choi", items:["VT SOH 실적 (치공구·3P 샘플·Insole) 취합 및 시스템 업로드","T2 신규 회계세목 NCF 맵핑 관리"]}
+      ]}
+    ]},
+    {id:"dagg", name:"데이터 집계 · 검증", when:"", sides:[
+      {label:"NCF", when:"WD+8~9", people:[
+        {id:"oh", items:["NCF Dashboard 2.0 업데이트 (데이터 재배치 및 MIND Work 업로드)"]},
+        {id:"son", items:["LOH 실적 데이터 집계 액셀템플릿 Input","LOH 시스템 데이터 누락 및 에러 데이터 검증"]},
+        {id:"choi", items:["T2 SOH 실적 데이터 집계 및 액셀템플릿 Input"]}
+      ]},
+      {label:"본사 손익", when:"WD+3", people:[
+        {id:"choi", items:["매출·재료비·인건비·경비 실적 집계"]}
+      ]}
+    ]}
+  ]
+};
+const ACTUAL = {
+  key:"actual", title:"실적",
+  phases:[
+    {key:"agg", name:"집계 · 검증", en:"", nodes:[]},
+    {key:"ana", name:"분석", en:"", nodes:[
+      n("dana-old","","WD+7~9","데이터 분석 이전","",[
+        ["son","TC 경비 · Utility 실적 검증"],
+        ["son","TT 경비 · Utility 실적 검증"],
+        ["jang","인건비 · 인원·노무비 기준 확인"]
+      ], true)
+    ]},
+    {key:"rep", name:"보고", en:"Reporting", nodes:[
+      n("report-old","NCF Report (if needed)","WD+10","NCF 보고","NCF 담당",[
+        ["kang","기준 확인, 데이터 Refresh 소통"],
+        ["oh","Dashboard 반영"]
+      ])
+    ]}
+  ]
+};
+const ANALYSIS = {
+  id:"dana", name:"데이터 분석", when:"WD+9~11", sides:[
+    {label:"NCF", people:[
+      {id:"kang", items:["법인 실적 vs 추정치 대차분석 지원"]},
+      {id:"oh", items:["OH Other 실적 vs 추정치 대차분석"]},
+      {id:"jang", items:["인건비 실적 vs 추정치 대차분석"]},
+      {id:"son", items:["Utility 실적 vs 추정치 대차분석","법인 예측정확도 공지 (목표 98.5%)"]}
+    ]},
+    {label:"본사 손익", people:[
+      {id:"choi", items:[
+        "계획·속보 대비 차이 분석",
+        "재무 vs 기획 손익 대차 확인",
+        "본사 비용 차이율 월별 공지 (속보 vs 실적 ±3%, 실행 vs 속보 ±5%)",
+        "본사 예측정확도 검토 (목표 98.5%)"
+      ]}
+    ]}
+  ]
+};
+const EST = {
+  groups:[
+    {id:"pstd", name:"기준정보관리", when:"WD+11~14", sides:[
+      {label:"NCF", people:[
+        {id:"oh", items:[
+          "법인별 생산계획 세부 데이터 취합 및 업로드",
+          "법인별 적용 환율 데이터 취합 및 업로드",
+          "법인별 외주 계획 세부 데이터 취합 및 업로드"
+        ]},
+        {id:"son", items:[
+          "계획 기간 설정 및 회계세목 NCF 맵핑",
+          "Utility 사용량 입력"
+        ]}
+      ]}
+    ]},
+    {id:"planin", name:"데이터 집계 · 검증", when:"WD+15~16", sides:[
+      {label:"NCF", people:[
+        {id:"oh", items:[
+          "외주가공비 시스템 및 법인 세부 데이터 교차 검증",
+          "NCF Dashboard 2.0 업데이트"
+        ]},
+        {id:"jang", items:["법인 NCF 실행계획 시스템 운용 및 정합성 1차 검증"]},
+        {id:"son", items:["실행계획 추정치 데이터 베이스 작업 및 교차 검증"]},
+        {id:"choi", items:["T2 NCF 실행계획 작성 및 취합"]}
+      ]}
+    ]},
+    {id:"estana", name:"데이터 분석", when:"WD+16~18", sides:[
+      {label:"NCF", people:[
+        {id:"kang", items:["법인 추정치 추이분석 지원"]},
+        {id:"oh", items:["OH Other 추정치 추이분석"]},
+        {id:"jang", items:["인건비 추정치 추이분석"]},
+        {id:"son", items:["Utility 추정치 추이분석"]}
+      ]}
+    ]},
+    {id:"estmr", name:"NCF M&R 보고", when:"WD+17", sides:[
+      {label:"NCF", people:[
+        {id:"kang", items:["TKG, VN, TT NCF M&R 리더십 보고"]},
+        {id:"choi", items:["T2 NCF M&R 리더십 보고"]}
+      ]}
+    ]}
+  ]
+};
+const PLAN = {
+  key:"plan", title:"계획",
+  chain:[
+    n("lest","TC Labor Cost Estimation","","TC 인건비 추정","Hiring / Attrition: Alma · Labor Cost: Dhea",[]),
+    n("cons","Consolidate Labor / Expense Plan","","계획 취합","Ritha / Tian",[]),
+    n("fin","Finalize Labor / Expense Plan","","계획 확정","TT Planning",[])
+  ],
+  analysis:[],
+  revision:[],
+};
+const PARALLEL = [
+  n("data","","WD+8~9","NCF Dashboard 2.0 업데이트","",[
+    ["oh","NCF Dashboard 2.0 업데이트 (데이터 재배치 및 MIND Work 업로드)"]
+  ])
+];
+const PNL_ACTUAL = [
+  n("pnlact","","매월","월 손익 실적","",[
+    ["choi","매출·재료비·인건비·경비 실적 집계"]
+  ]),
+  n("soh","","매월","개발비용 SOH","",[
+    ["choi","T2 M&R, 법인 실적"]
+  ])
+];
+const PNL_PLAN = [];
+const QUARTER = [
+  n("q1","데이터 Refresh alignment","분기 초","기준·일정 조율","NCF / 고객사",[
+    ["kang","법인·본사·고객사 소통"]
+  ]),
+  n("q2","Nike cost data submission","분기","원가 데이터 작성·제출","T2 Cost Strategy",[
+    ["son","제출 자료 작성, 검증, 문의 대응"],
+    ["jang","법인별 데이터 검증·제출"]
+  ], true),
+  n("q3","QFR","분기","QFR 보고","기획 / NCF",[
+    ["oh","분기 보고서 작성과 대응"]
+  ], true),
+  n("q4","Forecast accuracy & SOH refresh","분기","예측정확도 · SOH","T2 Cost Strategy",[
+    ["son","법인 예측정확도 분기 점검"],
+    ["choi","본사 예측정확도, SOH 데이터 Refresh"]
+  ])
+];
+
+function n(id, en, when, title, standard, team, hot){
+  return {id, en, when, title, standard, team, hot:!!hot};
+}
+const ALL = [];
+function collect(node){ ALL.push(node); return node; }
+ACTUAL.phases.forEach(p => p.nodes.forEach(collect));
+AGG.groups.forEach(g => {
+  const people = g.sides ? g.sides.flatMap(s => s.people) : g.people;
+  collect({
+    id:g.id, en:"", when:g.when||"", title:g.name, standard:"", hot:false,
+    team:people.flatMap(p => p.items.map(item => [p.id, item]))
+  });
+});
+[ANALYSIS].forEach(g => {
+  const people = g.sides.flatMap(s => s.people);
+  collect({
+    id:g.id, en:"", when:g.when||"", title:g.name, standard:"", hot:true,
+    team:people.flatMap(p => p.items.map(item => [p.id, item]))
+  });
+});
+EST.groups.forEach(g => {
+  const people = g.sides.flatMap(s => s.people);
+  collect({
+    id:g.id, en:"", when:g.when||"", title:g.name, standard:"", hot:false,
+    team:people.flatMap(p => p.items.map(item => [p.id, item]))
+  });
+});
+PLAN.chain.forEach(collect); PLAN.analysis.forEach(collect); PLAN.revision.forEach(collect);
+PARALLEL.forEach(collect);
+PNL_ACTUAL.forEach(collect);
+PNL_PLAN.forEach(collect);
+const NODE = Object.fromEntries(ALL.map(x => [x.id, x]));
+
+function face(id, cls){
+  const p = byId[id];
+  return `<img class="${cls||""}" src="${p.photo}" alt="${p.name}" title="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'${p.name[0]}',title:'${p.name}'}))">`;
+}
+function faces(team){
+  if(!team.length) return "";
+  return `<div class="faces">${team.map(t => face(t[0])).join("")}</div>`;
+}
+const NAME_ORDER = ["kang","oh","jang","son","choi"];
+function groupTeam(team){
+  const groups = [];
+  team.forEach(([id, text]) => {
+    const found = groups.find(g => g.id===id);
+    if(found) found.items.push(text);
+    else groups.push({id, items:[text]});
+  });
+  const rank = id => { const i = NAME_ORDER.indexOf(id); return i<0 ? NAME_ORDER.length : i; };
+  groups.sort((a,b) => rank(a.id)-rank(b.id));
+  return groups;
+}
+function whoList(team){
+  return `<ul class="involves">${groupTeam(team).map(g => `<li><b>${byId[g.id].name}</b>${g.items.map(t => `<span class="${t.startsWith("외주가공비 시스템") ? "keep" : ""}">${t}</span>`).join("")}</li>`).join("")}</ul>`;
+}
+function titleBlock(node){
+  const flag = node.id==="estmr" ? `<em class="flag">사장님 보고</em>` : "";
+  return `<div class="ntitle"><small>${node.when || "&nbsp;"}</small><div class="jobline"><strong>${node.title}</strong>${flag}</div></div>`;
+}
+function nodeBtn(node){
+  if(!node.team.length) return "";
+  return `<button class="node${node.hot?" hot":""}" data-id="${node.id}" type="button" onclick="openNode('${node.id}')">
+    ${titleBlock(node)}
+    ${whoList(node.team)}
+  </button>`;
+}
+function catStep(group){
+  const node = NODE[group.id];
+  if(!group.sides) return `<section class="step">${nodeBtn(node)}</section>`;
+  const sides = group.sides.map(s => `<div class="sidebox"><h3>${s.label}${s.when ? `<small>${s.when}</small>` : ""}</h3>${whoList(s.people.flatMap(p => p.items.map(item => [p.id, item])))}</div>`).join("");
+  return `<section class="step wide"><button class="node" data-id="${group.id}" type="button" onclick="openNode('${group.id}')">
+    ${titleBlock(node)}
+    <div class="sides">${sides}</div>
+  </button></section>`;
+}
+function nodeStep(node){
+  if(!node || !node.team.length) return "";
+  return `<section class="step">${nodeBtn(node)}</section>`;
+}
+function flowHtml(parts){
+  const body = parts.filter(Boolean).join(`<div class="join" aria-hidden="true"><span>›</span></div>`);
+  return `<div class="flow">${body}</div>`;
+}
+function ribbon(name, flow, extra){
+  return `<div class="band${extra ? ` ${extra}` : ""}"><div class="band-kicker">${name}</div>${flow}</div>`;
+}
+function renderMonth(){
+  const actual = [
+    ...AGG.groups.map(catStep),
+    catStep(ANALYSIS),
+    ...ACTUAL.phases.filter(ph => ph.key!=="agg").flatMap(ph => ph.nodes).filter(node => node.id!=="dana-old" && node.id!=="report-old").map(nodeStep)
+  ];
+  const estimate = [
+    ...EST.groups.map(catStep),
+    ...[...PLAN.chain, ...PLAN.analysis, ...PLAN.revision].map(nodeStep),
+    ...PNL_PLAN.map(nodeStep)
+  ];
+  document.getElementById("month-root").innerHTML = `
+    ${ribbon("실적 데이터 관리", flowHtml(actual))}
+    ${ribbon("추정 데이터 관리", flowHtml(estimate), "est")}`;
+}
+const CYCLE_ORDER = ["월","분기","수시","연","상시"];
+const KIND_ORDER = ["기준정보","집계","분석","보고"];
+function taskRows(tasks){
+  const rows = [];
+  tasks.forEach(t => {
+    const cycle = CYCLE_ORDER.includes(t[0]) ? t[0] : "";
+    const kind = cycle ? t[1] : t[0];
+    const detail = t[2] || "";
+    const found = rows.find(r => r.kind===kind && r.detail===detail);
+    if(found){ if(cycle) found.cycles.push(cycle); }
+    else rows.push({kind, detail, cycles: cycle ? [cycle] : []});
+  });
+  const kindRank = kind => { const i = KIND_ORDER.indexOf(kind); return i<0 ? KIND_ORDER.length : i; };
+  rows.sort((a, b) => kindRank(a.kind) - kindRank(b.kind));
+  const groups = [];
+  rows.forEach(r => {
+    const when = CYCLE_ORDER.filter(c => r.cycles.includes(c)).join("/");
+    const last = groups[groups.length-1];
+    const line = {detail:r.detail, when};
+    if(last && last.kind===r.kind) last.lines.push(line);
+    else groups.push({kind:r.kind, lines:[line]});
+  });
+  return groups.map(g => `<div class="task"><b>${g.kind}</b><div>${g.lines.map(l => `<div class="task-line">${l.detail ? `<span>${l.detail}</span>` : ""}<span class="cycle">${l.when}</span></div>`).join("")}</div></div>`).join("");
+}
+function renderPeople(){
+  document.getElementById("people-root").innerHTML = PEOPLE.filter(p => p.id!=="lee").map(p => `
+    <article class="pcard">
+      <div class="who"><div><div class="name-line"><h3>${p.name}</h3>${p.since ? `<span class="tenure">${p.since}</span>` : ""}</div><div class="role">${p.part}<br>${p.role}</div></div></div>
+      ${taskRows(p.tasks)}
+    </article>`).join("");
+}
+
+function openNode(id){ if(window.event) window.event.stopPropagation();
+  const node = NODE[id] || QUARTER.find(q => q.id===id);
+  if(!node) return;
+  document.querySelectorAll(".node").forEach(el => el.classList.toggle("sel", el.dataset.id===id));
+  const team = groupTeam(node.team).map(g => `<li><b>${byId[g.id].name}</b>${g.items.map(t => `<span>${t}</span>`).join("")}</li>`).join("");
+  document.getElementById("side").innerHTML = `
+    <button class="x" type="button" id="closer">×</button>
+    ${node.when ? `<div class="when">${node.when}</div>` : ""}
+    <h3>${node.title}</h3>
+    <h4>담당</h4>
+    <ul>${team}</ul>`;
+  document.getElementById("side").classList.add("open");
+  document.getElementById("mask").classList.add("on");
+  document.getElementById("closer").onclick = closeSide;
+}
+function closeSide(){
+  document.getElementById("side").classList.remove("open");
+  document.getElementById("mask").classList.remove("on");
+}
+document.getElementById("mask").onclick = closeSide;
+
+document.body.addEventListener("click", e => {
+  const node = e.target.closest(".node");
+  if(node) openNode(node.dataset.id);
+  const tab = e.target.closest("nav button");
+  if(tab){
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b===tab));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id===tab.dataset.view));
+  }
+});
+
+function openStoredPdf(e, title){
+  if(e) e.stopPropagation();
+  document.querySelector("#pdfmask .pdfhead b").textContent = title;
+  document.getElementById("pdfpages").innerHTML = "<p class='pdfwait'>공유용 화면에는 보고서 파일이 없습니다.</p>";
+  document.getElementById("pdfmask").hidden = false;
+}
+function openFxPdf(e){ openStoredPdf(e, "SPSU28 트레이시 스플릿 보고"); }
+function openRefreshPdf(e){ openStoredPdf(e, "CY26 Q3 Data Refresh 내부보고"); }
+function closeFxPdf(){
+  document.getElementById("pdfmask").hidden = true;
+  document.getElementById("pdfpages").innerHTML = "";
+}
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeFxPdf(); });
+
+renderMonth();
+renderPeople();
+</script>
+</body>
+</html>
